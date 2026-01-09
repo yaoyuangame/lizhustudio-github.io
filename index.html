@@ -1,71 +1,291 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>KevinThomas Game Studio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lizhu Studio | Digital Craftsmanship</title>
+    <meta name="description" content="Lizhu Studio - Independent Game Development & Interactive Media.">
     <style>
+        :root {
+            --bg-color: #0d1117;       /* GitHub Dark 背景色 */
+            --text-main: #c9d1d9;      /* 主文字色 */
+            --text-dim: #8b949e;       /* 暗淡文字色 */
+            --accent: #58a6ff;         /* 蓝色强调色 */
+            --highlight: #238636;      /* 绿色强调色 */
+            --border: #30363d;         /* 边框色 */
+            --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            line-height: 1.8;
+            font-size: 14px;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* 选中文字的效果 */
+        ::selection {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .container {
             max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-            background-color: #fdfdfd;
-            color: #333;
+            margin: 0 auto;
+            border-left: 1px dashed var(--border); /* 左侧装饰线 */
+            padding-left: 30px;
+            position: relative;
         }
-        h1, h2 {
-            color: #222;
-        }
-        hr {
-            margin: 30px 0;
-        }
-        section {
+
+        /* 顶部状态栏 */
+        .status-bar {
+            font-size: 12px;
+            color: var(--text-dim);
             margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--highlight);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: blink 2s infinite;
+        }
+
+        /* 标题区 */
+        header {
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* 通用板块样式 */
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* 列表样式 */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-item {
+            border: 1px solid var(--border);
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--text-dim);
+            transform: translateY(-2px);
+        }
+
+        .tech-key {
+            color: var(--text-dim);
+            font-size: 12px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .tech-val {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* 日志样式 */
+        .log-entry {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 2px solid var(--border);
+        }
+
+        .log-date {
+            color: var(--text-dim);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .log-title {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* 联系方式 */
+        .contact-box {
+            background-color: #161b22;
+            padding: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        a.email-link {
+            color: var(--highlight);
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-bottom: 1px dashed var(--highlight);
+            padding-bottom: 2px;
+        }
+
+        a.email-link:hover {
+            background-color: rgba(35, 134, 54, 0.1);
+        }
+
+        /* 底部 */
+        footer {
+            margin-top: 80px;
+            font-size: 12px;
+            color: var(--text-dim);
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        /* 动画 */
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* 手机适配 */
+        @media (max-width: 600px) {
+            .container { padding-left: 15px; border: none; }
+            h1 { font-size: 2rem; }
+            .tech-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <h1>KevinThomas Game Studio</h1>
-    <p><strong>We Create. You Play.</strong><br>
-    Welcome to <strong>KevinThomas</strong>, a passionate indie game team dedicated to crafting fun, polished, and memorable gaming experiences across platforms.</p>
+    <div class="container">
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <span><span class="status-dot"></span>SYSTEM ONLINE</span>
+            <span>SERVER: GITHUB-PAGES</span>
+        </div>
 
-    <hr>
+        <!-- 头部 -->
+        <header>
+            <h1>LIZHU STUDIO</h1>
+            <div class="tagline">>> Creating Virtual Realities_</div>
+        </header>
 
-    <section>
-        <h2>🎮 About Us</h2>
-        <p>At <strong>KevinThomas</strong>, we're a tight-knit team of designers, developers, and dreamers who believe in the magic of interactive entertainment.
-        Whether it’s casual mobile titles or experimental prototypes, we put heart into every pixel.</p>
+        <!-- 愿景 -->
+        <section>
+            <h2>01 // Manifesto</h2>
+            <p>
+                Welcome to Lizhu Studio. We are an independent game development lab dedicated to crafting immersive digital experiences. 
+            </p>
+            <p>
+                We believe in the power of minimalism and pure gameplay. Our mission is to strip away the noise and focus on what matters: mechanics, atmosphere, and player interaction. We build worlds, one line of code at a time.
+            </p>
+        </section>
 
-        <p>We value gameplay over gimmicks, polish over pressure, and always listen to our players.</p>
-    </section>
+        <!-- 技术栈 (丰富页面内容) -->
+        <section>
+            <h2>02 // Core Architecture</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <span class="tech-key">ENGINE</span>
+                    <span class="tech-val">Unity 3D / 2D</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-key">PLATFORMS</span>
+                    <span class="tech-val">iOS / Android / WebGL</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-key">LANGUAGES</span>
+                    <span class="tech-val">C# / HLSL / Python</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-key">PIPELINE</span>
+                    <span class="tech-val">URP / Shader Graph</span>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <h2>🛠️ What We Do</h2>
-        <ul>
-            <li><strong>Mobile Games</strong>: Fast, fun, and built to keep you hooked.</li>
-            <li><strong>Prototypes & Concepts</strong>: We love experimenting with new mechanics.</li>
-            <li><strong>Live Ops & Updates</strong>: We're committed to long-term support for our games.</li>
-            <li><strong>Unity Development</strong>: Our engine of choice, optimized for cross-platform play.</li>
-        </ul>
-    </section>
+        <!-- 当前开发状态 (模拟日志，显得专业) -->
+        <section>
+            <h2>03 // Dev Log</h2>
+            
+            <div class="log-entry">
+                <div class="log-date">2024.05 - PRESENT</div>
+                <div class="log-title">Project: "Casual Ops"</div>
+                <p>Developing a lightweight mobile architecture. Focusing on memory optimization and cross-platform UI adaptation. Currently in the prototyping phase.</p>
+            </div>
 
-    <section>
-        <h2>📬 Contact Us</h2>
-        <p>Have a question, partnership inquiry, or just want to say hi?<br>
-        Reach out to us at: <strong>joesphnlo013@gmail.com</strong></p>
+            <div class="log-entry">
+                <div class="log-date">2024.01 - 2024.04</div>
+                <div class="log-title">R&D: Rendering Systems</div>
+                <p>Researched customized rendering pipelines for low-end devices. Implemented a new asset management system using YooAsset to improve loading times.</p>
+            </div>
+        </section>
 
-        <p>We usually respond within 48 hours.</p>
-    </section>
+        <!-- 联系方式 -->
+        <section>
+            <h2>04 // Connection</h2>
+            <div class="contact-box">
+                <p style="text-align: center; margin-bottom: 10px; color: #888;">OPEN FOR COLLABORATION</p>
+                <a href="mailto:Kern_Burtvdp@outlook.com" class="email-link">
+                    Kern_Burtvdp@outlook.com
+                </a>
+                <p style="margin-top: 15px; font-size: 12px; color: #555;">
+                    Respones usually within 24-48 hours.
+                </p>
+            </div>
+        </section>
 
-    <section>
-        <h2>🌟 Stay Tuned</h2>
-        <p>Our next game is always in progress. Follow us, support us, and let’s build great games together.<br>
-        <em>Thanks for being part of our journey.</em></p>
-
-        <p>— <strong>KevinThomas Game Studio Team</strong></p>
-    </section>
+        <!-- 底部 -->
+        <footer>
+            <p>&copy; 2024 LIZHU STUDIO. ALL RIGHTS RESERVED.</p>
+            <p>EST. 2024 | DESIGNED FOR PERFORMANCE</p>
+        </footer>
+    </div>
 
 </body>
 </html>
